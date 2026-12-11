@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../../vendor/shadcn-tailwind-4.13.0.css";
+
+:root {
+  --background: #f6f2e8;
+  --foreground: #16352a;
+  --card: #fffef8;
+  --card-foreground: #16352a;
+  --popover: #fffef8;
+  --popover-foreground: #16352a;
+  --primary: #174e3a;
+  --primary-foreground: #f6f9e8;
+  --secondary: #eaf0d8;
+  --secondary-foreground: #173529;
+  --muted: #edf0df;
+  --muted-foreground: #647467;
+  --accent: #dcf7ae;
+  --accent-foreground: #173529;
+  --destructive: #ba3424;
+  --border: #d9dec5;
+  --input: #d9dec5;
+  --ring: #7aad58;
+  --radius: 0.875rem;
+  --font-sans: Arial, "Noto Sans Thai", Tahoma, sans-serif;
+  --font-display: Arial, "Noto Sans Thai", Tahoma, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+* { border-color: var(--border); }
+html { scroll-behavior: smooth; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
+button, a { -webkit-tap-highlight-color: transparent; }
