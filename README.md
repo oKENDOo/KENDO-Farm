@@ -6,6 +6,24 @@
 
 ---
 
+## Project Overview
+
+KENDO FARM is a bilingual storefront and inventory admin portal for my family's hydroponic farm. Customers can see which vegetables are available and contact the farm through LINE. Farm staff can update products, prices, and stock through the admin portal.
+
+### My Role
+
+I gathered requirements from my family, designed the customer and admin workflows, and defined rules for stock visibility, LINE inquiries, and admin access. I used AI assistance for implementation and test setup.
+
+### Example Requirement and Test
+
+**Requirement:** The public storefront should display only vegetables available for sale.
+
+**Expected behavior:** A product with zero stock is hidden from the public storefront.
+
+**Test evidence:** [Storefront integration test](site/tests/integration/frontend/storefront.test.tsx) · [Cypress scenarios](site/cypress/e2e) · [Architecture overview](site/ARCHITECTURE.md)
+
+---
+
 ## สิ่งที่ทำได้
 
 ### 🌱 หน้าร้าน
