@@ -112,10 +112,10 @@ export function Storefront({ catalog, isDemo }: StorefrontProps) {
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(246,242,232,.96)_0%,rgba(246,242,232,0)_18%)]" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[var(--farm-canvas)] to-transparent" />
         <div className="relative mx-auto flex min-h-[680px] w-full max-w-[1440px] items-center px-5 pb-16 pt-28 sm:min-h-[720px] sm:px-10 sm:pt-32 lg:px-14">
-          <div className="-translate-x-1 max-w-lg text-white sm:-translate-x-2">
-            <h1 className="whitespace-pre-line break-words max-w-[20ch] font-display text-4xl font-black leading-[1.05] tracking-[-.04em] sm:max-w-[15ch] sm:text-6xl sm:leading-[1.02] lg:text-7xl">{text.heroTitle}</h1>
-            <p className="mt-5 max-w-xs text-sm leading-6 text-white/90 sm:mt-6 sm:max-w-sm sm:text-lg sm:leading-7">{text.heroDescription}</p>
-            <Button asChild className="mt-8 h-13 rounded-2xl bg-[var(--farm-leaf-bright)] px-6 text-sm font-extrabold text-[var(--farm-ink)] shadow-[0_12px_30px_rgba(177,220,51,.25)] hover:bg-white"><a href="#harvest">{text.explore} <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></a></Button>
+          <div className="-translate-x-1 max-w-[12rem] text-white sm:-translate-x-2 sm:max-w-lg">
+            <h1 className="whitespace-pre-line break-words max-w-none font-display text-4xl font-black leading-[1.05] tracking-[-.04em] sm:max-w-[15ch] sm:text-6xl sm:leading-[1.02] lg:text-7xl">{text.heroTitle}</h1>
+            <p className="mt-5 max-w-none text-sm leading-6 text-white/90 sm:mt-6 sm:max-w-sm sm:text-lg sm:leading-7">{text.heroDescription}</p>
+            <Button asChild className="mt-8 h-13 w-fit max-w-full rounded-2xl bg-[var(--farm-leaf-bright)] px-4 text-sm font-extrabold text-[var(--farm-ink)] shadow-[0_12px_30px_rgba(177,220,51,.25)] hover:bg-white sm:px-6"><a href="#harvest">{text.explore} <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></a></Button>
           </div>
         </div>
       </section>
