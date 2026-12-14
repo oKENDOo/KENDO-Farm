@@ -70,22 +70,22 @@ export function ImageCropDialog({ source, locale, card, onCancel, onConfirm, onE
         <DialogDescription>{thai ? "ลากกรอบหรือจุดที่ขอบเพื่อเลือกพื้นที่ รูปตัวอย่างจะแสดงเหมือนการ์ดหน้าร้าน" : "Drag the selection or its handles to crop. The preview shows how the storefront card will look."}</DialogDescription>
       </DialogHeader>
       <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(220px,300px)]">
-        <div className="flex max-h-[50dvh] min-h-40 md:max-h-[68dvh] items-center justify-center overflow-auto rounded-xl bg-[#edf0df] p-4">
+        <div className="flex max-h-[50dvh] min-h-40 md:max-h-[68dvh] items-center justify-center overflow-auto rounded-xl bg-[var(--farm-surface-muted)] p-4">
           <ReactCrop className="max-h-[42dvh] md:max-h-[60dvh]" crop={crop} onChange={(_, percent) => { setCrop(percent); setError(false); }} keepSelection>
             <img ref={imageRef} src={source} alt={thai ? "รูปสำหรับครอป" : "Photo to crop"} className="max-w-full object-contain" onLoad={() => setLoaded(true)} onError={onError} />
           </ReactCrop>
         </div>
         <div>
-          <p className="mb-2 text-sm font-bold text-[#315546]">{thai ? "ตัวอย่างการ์ดหน้าร้าน" : "Storefront card preview"}</p>
-          <article className="overflow-hidden rounded-[1.5rem] border border-[#dce5c4] bg-[#fffef8] p-5 shadow-[0_8px_24px_rgba(27,62,46,.06)]">
-            <div className="relative -mx-5 -mt-5 mb-5 h-56 overflow-hidden rounded-t-[1.5rem] bg-[#e8f0d8]">
+          <p className="mb-2 text-sm font-bold text-[var(--farm-copy-strong)]">{thai ? "ตัวอย่างการ์ดหน้าร้าน" : "Storefront card preview"}</p>
+          <article className="overflow-hidden rounded-[1.5rem] border border-[var(--farm-line-soft)] bg-[var(--farm-panel)] p-5 shadow-[0_8px_24px_rgba(27,62,46,.06)]">
+            <div className="relative -mx-5 -mt-5 mb-5 h-56 overflow-hidden rounded-t-[1.5rem] bg-[var(--farm-surface-muted)]">
               <canvas ref={previewRef} role="img" aria-label={thai ? "ตัวอย่างรูปบนการ์ด" : "Card photo preview"} className="h-full w-full object-cover saturate-[1.08]" />
-              <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[#174e3a]/90 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-[#ecffad] shadow-lg"><Check aria-hidden="true" className="h-3 w-3" /> {thai ? "พร้อมจัดส่ง" : "READY TO SHIP"}</span>
+              <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--farm-forest)]/90 px-3 py-1.5 text-[10px] font-black tracking-[.12em] text-[var(--farm-leaf-bright)] shadow-lg"><Check aria-hidden="true" className="h-3 w-3" /> {thai ? "พร้อมจัดส่ง" : "READY TO SHIP"}</span>
             </div>
-            <h3 className="text-2xl font-black tracking-[-.035em] text-[#1c392d]">{name}</h3>
-            <p className="mt-2 min-h-12 text-sm leading-5 text-[#637568]">{description}</p>
-            <div className="mt-5 flex items-end justify-between border-t border-[#e6ead9] pt-4"><div><p className="text-2xl font-black tracking-[-.04em] text-[#174e3a]">{new Intl.NumberFormat(thai ? "th-TH" : "en-US", { style: "currency", currency: "THB", maximumFractionDigits: 0 }).format(card.priceBaht)}</p><p className="text-xs font-semibold text-[#698072]">{thai ? "บาท / ถุง" : "THB / bag"}</p></div><p className="rounded-xl bg-[#f0f7d8] px-2.5 py-2 text-xs font-extrabold text-[#42613b]">{thai ? `เหลือ ${card.stockBags} ถุง` : `Only ${card.stockBags} bags left`}</p></div>
-            <div aria-hidden="true" className="mt-5 flex h-11 items-center justify-center rounded-xl bg-[#1aab59] text-sm font-extrabold text-white"><MessageCircle className="mr-2 h-4 w-4" />{thai ? "ติดต่อผ่าน LINE" : "Contact on LINE"}<ArrowRight className="ml-2 h-4 w-4" /></div>
+            <h3 className="text-2xl font-black tracking-[-.035em] text-[var(--farm-ink)]">{name}</h3>
+            <p className="mt-2 min-h-12 text-sm leading-5 text-[var(--farm-copy)]">{description}</p>
+            <div className="mt-5 flex items-end justify-between border-t border-[var(--farm-line-soft)] pt-4"><div><p className="text-2xl font-black tracking-[-.04em] text-[var(--farm-forest)]">{new Intl.NumberFormat(thai ? "th-TH" : "en-US", { style: "currency", currency: "THB", maximumFractionDigits: 0 }).format(card.priceBaht)}</p><p className="text-xs font-semibold text-[var(--farm-copy)]">{thai ? "บาท / ถุง" : "THB / bag"}</p></div><p className="rounded-xl bg-[var(--farm-success-bg)] px-2.5 py-2 text-xs font-extrabold text-[var(--farm-success-ink)]">{thai ? `เหลือ ${card.stockBags} ถุง` : `Only ${card.stockBags} bags left`}</p></div>
+            <div aria-hidden="true" className="mt-5 flex h-11 items-center justify-center rounded-xl bg-[var(--farm-green-cta)] text-sm font-extrabold text-white"><MessageCircle className="mr-2 h-4 w-4" />{thai ? "ติดต่อผ่าน LINE" : "Contact on LINE"}<ArrowRight className="ml-2 h-4 w-4" /></div>
           </article>
         </div>
       </div>
