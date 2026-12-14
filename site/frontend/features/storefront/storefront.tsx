@@ -102,19 +102,19 @@ export function Storefront({ catalog, isDemo }: StorefrontProps) {
         </a>
         <div className="flex items-center gap-2 rounded-2xl border border-white/20 bg-[#0d2f25]/45 p-1.5 shadow-lg backdrop-blur">
           <Languages aria-hidden="true" className="ml-2 h-4 w-4 text-[#d9f99d]" />
-          {(["th", "en"] as const).map((value) => <button key={value} type="button" onClick={() => changeLocale(value)} className={`rounded-xl px-3 py-2 text-xs font-bold transition ${locale === value ? "bg-[#efffcb] text-[#16352a]" : "text-white/80 hover:text-white"}`}>{value === "th" ? "ไทย" : "EN"}</button>)}
+          {(["th", "en"] as const).map((value) => <button key={value} type="button" aria-pressed={locale === value} onClick={() => changeLocale(value)} className={`min-h-11 min-w-11 rounded-xl px-3 py-2 text-xs font-bold transition ${locale === value ? "bg-[#efffcb] text-[#16352a]" : "text-white/80 hover:text-white"}`}>{value === "th" ? "ไทย" : "EN"}</button>)}
         </div>
       </header>
 
-      <section id="top" className="relative isolate min-h-[760px] overflow-hidden bg-[#133c2e] sm:min-h-[720px]">
+      <section id="top" className="relative isolate min-h-[680px] overflow-hidden bg-[#133c2e] sm:min-h-[720px]">
         <img src={heroPhoto.src} alt={heroPhoto.alt} className="absolute inset-0 h-full w-full object-cover object-center saturate-[1.12]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(4,35,26,.96)_0%,rgba(4,35,26,.82)_30%,rgba(4,35,26,.28)_68%,rgba(4,35,26,.12)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(246,242,232,.96)_0%,rgba(246,242,232,0)_18%)]" />
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#f6f2e8] to-transparent" />
-        <div className="relative mx-auto flex min-h-[760px] w-full max-w-[1440px] items-center px-5 pb-16 pt-32 sm:min-h-[720px] sm:px-10 lg:px-14">
+        <div className="relative mx-auto flex min-h-[680px] w-full max-w-[1440px] items-center px-5 pb-16 pt-28 sm:min-h-[720px] sm:px-10 sm:pt-32 lg:px-14">
           <div className="max-w-xl text-white">
             <p className="mb-5 flex w-fit items-center gap-2 rounded-full border border-[#e9ffac]/30 bg-[#152f24]/70 px-4 py-2 text-xs font-extrabold tracking-[0.16em] text-[#e9ffac] backdrop-blur"><Sparkles aria-hidden="true" className="h-3.5 w-3.5" /> {text.mission}</p>
-            <h1 className="whitespace-pre-line font-display text-5xl font-black leading-[.98] tracking-[-.05em] sm:text-6xl lg:text-7xl">{text.heroTitle}</h1>
+            <h1 className="whitespace-pre-line font-display text-4xl font-black leading-[1.02] tracking-[-.04em] sm:text-6xl lg:text-7xl">{text.heroTitle}</h1>
             <p className="mt-6 max-w-md text-base leading-7 text-white/82 sm:text-lg">{text.heroDescription}</p>
             <a href="#harvest" className="mt-8 inline-flex"><Button className="h-13 rounded-2xl bg-[#ecffad] px-6 text-sm font-extrabold text-[#173529] shadow-[0_12px_30px_rgba(177,220,51,.25)] hover:bg-white">{text.explore} <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></Button></a>
           </div>
