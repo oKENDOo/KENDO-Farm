@@ -7,6 +7,12 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 const runtimeRoot = path.join(projectRoot, "..", ".wrangler", "test-runtime");
 
 await mkdir(runtimeRoot, { recursive: true });
+const temporaryRoot = path.join(runtimeRoot, "tmp");
+await mkdir(temporaryRoot, { recursive: true });
+await mkdir(path.join(runtimeRoot, "wrangler-registry"), { recursive: true });
+await mkdir(path.join(runtimeRoot, "miniflare-registry"), { recursive: true });
+process.env.TEMP = temporaryRoot;
+process.env.TMP = temporaryRoot;
 process.env.WRANGLER_WRITE_LOGS = "false";
 process.env.WRANGLER_LOG_PATH = path.join(runtimeRoot, "logs");
 process.env.WRANGLER_REGISTRY_PATH = path.join(runtimeRoot, "wrangler-registry");

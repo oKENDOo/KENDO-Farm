@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T11:41:56+07:00",
+  "title": "Design System: KENDO FARM",
+  "extensions": {
+    "colorMeta": {
+      "harvest-canvas": { "role": "background", "displayName": "Harvest Canvas", "canonical": "#f6f2e8", "tonalRamp": ["#29332c", "#414b40", "#586253", "#707969", "#899182", "#a4ac9d", "#c1cbb7", "#f6f2e8"] },
+      "leaf-ink": { "role": "foreground", "displayName": "Leaf Ink", "canonical": "#16352a", "tonalRamp": ["#172b22", "#203a2f", "#2c4b3e", "#3c5d4f", "#547162", "#708779", "#9dac9f", "#eaf0e8"] },
+      "forest": { "role": "primary", "displayName": "Forest", "canonical": "#174e3a", "tonalRamp": ["#142b22", "#1b3c2e", "#24503c", "#30654b", "#407b5c", "#58936e", "#79ad89", "#edf6ef"] },
+      "leaf": { "role": "accent", "displayName": "Leaf", "canonical": "#d9f99d", "tonalRamp": ["#25331c", "#3e5128", "#5a7034", "#789443", "#99b857", "#b9d474", "#d9f99d", "#f4fbe7"] },
+      "line-green": { "role": "action", "displayName": "LINE Green", "canonical": "#1aab59", "tonalRamp": ["#163321", "#1c4d2e", "#22683b", "#288448", "#30a156", "#4cbb70", "#7dd697", "#effbf2"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Farm Display", "purpose": "Hero headlines and high-level page headings." },
+      "body": { "displayName": "Farm Body", "purpose": "Readable Thai and English product and form copy." },
+      "label": { "displayName": "Farm Label", "purpose": "Form labels, inventory states, and metadata." }
+    },
+    "shadows": [
+      { "name": "card-low", "value": "0 8px 24px rgba(27,62,46,.06)", "purpose": "Quiet separation for product cards." },
+      { "name": "card-hover", "value": "0 18px 36px rgba(27,62,46,.14)", "purpose": "Raised card feedback on pointer hover." }
+    ],
+    "motion": [{ "name": "standard", "value": "300ms ease", "purpose": "Subtle card and focus transitions." }],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Forest action for primary form submissions and admin tasks.",
+      "html": "<button class=\"ds-button-primary\">Save changes</button>",
+      "css": ".ds-button-primary{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:#174e3a;color:#f6f9e8;font:700 14px Arial,'Noto Sans Thai',Tahoma,sans-serif;transition:background .2s,transform .2s}.ds-button-primary:hover{background:#133c2e}.ds-button-primary:focus-visible{outline:3px solid #598344;outline-offset:2px}.ds-button-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "LINE Contact Button",
+      "kind": "button",
+      "description": "Bright green contact action linking customers to the farm in LINE.",
+      "html": "<button class=\"ds-button-line\">Contact on LINE</button>",
+      "css": ".ds-button-line{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:#1aab59;color:#fff;font:700 14px Arial,'Noto Sans Thai',Tahoma,sans-serif;transition:background .2s}.ds-button-line:hover{background:#148e49}.ds-button-line:focus-visible{outline:3px solid #598344;outline-offset:2px}.ds-button-line:active{background:#148e49}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "description": "Labeled admin field on a quiet cream surface.",
+      "html": "<input class=\"ds-input\" aria-label=\"Farm name\" placeholder=\"Farm name\">",
+      "css": ".ds-input{min-height:40px;width:100%;padding:8px 12px;border:1px solid #d9dec5;border-radius:8px;background:#fffef8;color:#16352a;font:400 16px Arial,'Noto Sans Thai',Tahoma,sans-serif}.ds-input::placeholder{color:#637568}.ds-input:focus-visible{outline:3px solid #7aad58;outline-offset:1px}.ds-input:disabled{opacity:.55}"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "description": "Cream product card with sage outline and a photo-led top region.",
+      "refersTo": "card-product",
+      "html": "<article class=\"ds-product-card\"><div class=\"ds-product-card-photo\"></div><h3>Green Oak</h3><p>Freshly harvested today</p></article>",
+      "css": ".ds-product-card{overflow:hidden;padding:20px;border:1px solid #dce5c4;border-radius:24px;background:#fffef8;color:#16352a;box-shadow:0 8px 24px rgba(27,62,46,.06)}.ds-product-card-photo{height:224px;margin:-20px -20px 20px;background:#edf0df;object-fit:cover}.ds-product-card h3{font:900 24px/1.2 Arial,'Noto Sans Thai',Tahoma,sans-serif}.ds-product-card p{color:#637568;font:400 14px/1.5 Arial,'Noto Sans Thai',Tahoma,sans-serif}"
+    },
+    {
+      "name": "Available Stock Chip",
+      "kind": "chip",
+      "description": "Semantic status for vegetables currently visible in the storefront.",
+      "html": "<span class=\"ds-stock-chip\">Available</span>",
+      "css": ".ds-stock-chip{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border-radius:999px;background:#eaf7d2;color:#46753d;font:800 12px/1.3 Arial,'Noto Sans Thai',Tahoma,sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Harvest in the Greenhouse.",
+    "overview": "The interface carries the warmth of a small hydroponic farm into a practical shop and inventory tool. Cream surfaces make the vegetables and their photography feel at home; deep greens anchor navigation and primary actions, while leaf tones signal freshness and availability. The storefront is the persuasive surface: welcoming, image-led, and easy to scan before a customer contacts the farm. The admin is an operate surface: familiar forms, clear inventory states, and restrained accents that keep editing tasks legible. Thai and English share the same visual system.",
+    "keyCharacteristics": ["Warm cream backgrounds with deep leafy text and forest-green actions.", "Fresh leaf accents reserved for selection, status, and small highlights.", "Rounded cards and controls with clear borders and soft depth."],
+    "rules": [{ "name": "The Harvest Hierarchy Rule", "body": "Forest green owns primary actions; leaf green marks freshness and selection; semantic red and amber are reserved for destructive and warning states.", "section": "colors" }],
+    "dos": ["use the named --farm-* variables from site/frontend/styles/globals.css for brand and semantic colors", "keep Forest (#174e3a) for primary actions and Line Green (#1aab59) for LINE contact actions", "keep body copy on cream or sage surfaces in Leaf Ink or Muted Copy", "preserve the Thai/English typography fallbacks and existing responsive structure"],
+    "donts": ["introduce new one-off hex values for colors already represented by a farm token", "use leaf-bright accents for large surfaces or long text", "use red or amber as decorative accents; reserve them for semantic states", "rely on hover alone to communicate an action or state"]
+  }
+}

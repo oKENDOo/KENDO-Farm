@@ -74,4 +74,12 @@ describe("KENDO FARM admin dashboard", () => {
     cy.wait("@adminCatalog");
     cy.contains("บันทึกข้อมูลสำเร็จ").should("be.visible");
   });
+
+  it("keeps the signed-in dashboard within a mobile viewport", () => {
+    signIn();
+    cy.viewport(390, 844);
+    cy.document().its("documentElement.scrollWidth").should("be.lte", 390);
+    cy.contains("เพิ่มผัก").should("be.visible");
+    cy.contains("บันทึก").last().should("be.visible");
+  });
 });

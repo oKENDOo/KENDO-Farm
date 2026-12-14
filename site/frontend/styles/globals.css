@@ -3,24 +3,55 @@
 @import "../../vendor/shadcn-tailwind-4.13.0.css";
 
 :root {
-  --background: #f6f2e8;
-  --foreground: #16352a;
-  --card: #fffef8;
-  --card-foreground: #16352a;
-  --popover: #fffef8;
-  --popover-foreground: #16352a;
-  --primary: #174e3a;
+  /* KENDO FARM palette: warm harvest canvas, deep leafy ink, fresh green accents. */
+  --farm-canvas: #f6f2e8;
+  --farm-ink: #16352a;
+  --farm-forest: #174e3a;
+  --farm-forest-deep: #133c2e;
+  --farm-forest-shadow: #0d2f25;
+  --farm-panel: #fffef8;
+  --farm-panel-soft: #fcfdf3;
+  --farm-surface: #eaf0d8;
+  --farm-surface-muted: #edf0df;
+  --farm-line: #d9dec5;
+  --farm-line-soft: #dce5c4;
+  --farm-copy: #596b5e;
+  --farm-copy-strong: #315546;
+  --farm-leaf: #d9f99d;
+  --farm-leaf-soft: #dcf7ae;
+  --farm-leaf-bright: #ecffad;
+  --farm-olive: #4c7437;
+  --farm-green-cta: #1aab59;
+  --farm-green-cta-hover: #25ae57;
+  --farm-success-bg: #eaf7d2;
+  --farm-success-ink: #46753d;
+  --farm-danger: #ba3424;
+  --farm-danger-ink: #9b4a3d;
+  --farm-danger-bg: #f1e7e1;
+  --farm-warning: #a66b16;
+  --farm-warning-bg: #fff9e9;
+  --farm-accent-pink: #fecdd3;
+  --farm-accent-amber: #fde68a;
+  --farm-accent-green: #bbf7d0;
+
+  --background: var(--farm-canvas);
+  --foreground: var(--farm-ink);
+  --card: var(--farm-panel);
+  --card-foreground: var(--farm-ink);
+  --popover: var(--farm-panel);
+  --popover-foreground: var(--farm-ink);
+  --primary: var(--farm-forest);
   --primary-foreground: #f6f9e8;
-  --secondary: #eaf0d8;
+  --secondary: var(--farm-surface);
   --secondary-foreground: #173529;
-  --muted: #edf0df;
-  --muted-foreground: #647467;
-  --accent: #dcf7ae;
+  --muted: var(--farm-surface-muted);
+  --muted-foreground: var(--farm-copy);
+  --accent: var(--farm-leaf-soft);
   --accent-foreground: #173529;
-  --destructive: #ba3424;
-  --border: #d9dec5;
-  --input: #d9dec5;
-  --ring: #7aad58;
+  --destructive: var(--farm-danger);
+  --border: var(--farm-line);
+  --input: var(--farm-line);
+  --ring: #0d2f25;
   --radius: 0.875rem;
   --font-sans: Arial, "Noto Sans Thai", Tahoma, sans-serif;
   --font-display: Arial, "Noto Sans Thai", Tahoma, sans-serif;
@@ -45,6 +76,35 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-farm-canvas: var(--farm-canvas);
+  --color-farm-ink: var(--farm-ink);
+  --color-farm-forest: var(--farm-forest);
+  --color-farm-forest-deep: var(--farm-forest-deep);
+  --color-farm-forest-shadow: var(--farm-forest-shadow);
+  --color-farm-panel: var(--farm-panel);
+  --color-farm-panel-soft: var(--farm-panel-soft);
+  --color-farm-surface: var(--farm-surface);
+  --color-farm-surface-muted: var(--farm-surface-muted);
+  --color-farm-line: var(--farm-line);
+  --color-farm-line-soft: var(--farm-line-soft);
+  --color-farm-copy: var(--farm-copy);
+  --color-farm-copy-strong: var(--farm-copy-strong);
+  --color-farm-leaf: var(--farm-leaf);
+  --color-farm-leaf-soft: var(--farm-leaf-soft);
+  --color-farm-leaf-bright: var(--farm-leaf-bright);
+  --color-farm-olive: var(--farm-olive);
+  --color-farm-green-cta: var(--farm-green-cta);
+  --color-farm-green-cta-hover: var(--farm-green-cta-hover);
+  --color-farm-success-bg: var(--farm-success-bg);
+  --color-farm-success-ink: var(--farm-success-ink);
+  --color-farm-danger: var(--farm-danger);
+  --color-farm-danger-ink: var(--farm-danger-ink);
+  --color-farm-danger-bg: var(--farm-danger-bg);
+  --color-farm-warning: var(--farm-warning);
+  --color-farm-warning-bg: var(--farm-warning-bg);
+  --color-farm-accent-pink: var(--farm-accent-pink);
+  --color-farm-accent-amber: var(--farm-accent-amber);
+  --color-farm-accent-green: var(--farm-accent-green);
   --font-sans: var(--font-sans);
   --font-display: var(--font-display);
 }
@@ -53,3 +113,15 @@
 html { scroll-behavior: smooth; }
 body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
 button, a { -webkit-tap-highlight-color: transparent; }
+
+@media (pointer: coarse) {
+  .ReactCrop { --rc-drag-handle-mobile-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ReactCrop__crop-selection:not(.ReactCrop--no-animate .ReactCrop__crop-selection) {
+    animation: none;
+    outline: 1px dashed #fff;
+  }
+}

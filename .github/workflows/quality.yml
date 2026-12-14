@@ -64,6 +64,19 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache Cypress binary
+        id: cypress-cache
+        uses: actions/cache@v4
+        with:
+          path: site/.cache/cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('site/package-lock.json') }}
+
+      - name: Install Cypress binary
+        if: steps.cypress-cache.outputs.cache-hit != 'true'
+        env:
+          CYPRESS_CACHE_FOLDER: ${{ github.workspace }}/site/.cache/cypress
+        run: npx cypress install
+
       - name: Build production site
         run: npm run build
 
