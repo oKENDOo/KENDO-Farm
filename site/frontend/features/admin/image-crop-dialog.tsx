@@ -85,7 +85,7 @@ export function ImageCropDialog({ source, locale, card, onCancel, onConfirm, onE
             <h3 className="text-2xl font-black tracking-[-.035em] text-[var(--farm-ink)]">{name}</h3>
             <p className="mt-2 min-h-12 text-sm leading-5 text-[var(--farm-copy)]">{description}</p>
             <div className="mt-5 flex items-end justify-between border-t border-[var(--farm-line-soft)] pt-4"><div><p className="text-2xl font-black tracking-[-.04em] text-[var(--farm-forest)]">{new Intl.NumberFormat(thai ? "th-TH" : "en-US", { style: "currency", currency: "THB", maximumFractionDigits: 0 }).format(card.priceBaht)}</p><p className="text-xs font-semibold text-[var(--farm-copy)]">{thai ? "บาท / ถุง" : "THB / bag"}</p></div><p className="rounded-xl bg-[var(--farm-success-bg)] px-2.5 py-2 text-xs font-extrabold text-[var(--farm-success-ink)]">{thai ? `เหลือ ${card.stockBags} ถุง` : `Only ${card.stockBags} bags left`}</p></div>
-            <div aria-hidden="true" className="mt-5 flex h-11 items-center justify-center rounded-xl bg-[var(--farm-green-cta)] text-sm font-extrabold text-[var(--farm-forest-shadow)]"><MessageCircle className="mr-2 h-4 w-4" />{thai ? "ติดต่อผ่าน LINE" : "Contact on LINE"}<ArrowRight className="ml-2 h-4 w-4" /></div>
+            <div aria-hidden="true" className="mt-5 flex h-11 items-center justify-center rounded-xl bg-[var(--farm-green-cta)] text-sm font-extrabold text-white"><MessageCircle className="mr-2 h-4 w-4" />{thai ? "ติดต่อผ่าน LINE" : "Contact on LINE"}<ArrowRight className="ml-2 h-4 w-4" /></div>
           </article>
         </div>
       </div>
