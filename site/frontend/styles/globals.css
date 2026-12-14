@@ -15,14 +15,14 @@
   --farm-surface-muted: #edf0df;
   --farm-line: #d9dec5;
   --farm-line-soft: #dce5c4;
-  --farm-copy: #637568;
+  --farm-copy: #596b5e;
   --farm-copy-strong: #315546;
   --farm-leaf: #d9f99d;
   --farm-leaf-soft: #dcf7ae;
   --farm-leaf-bright: #ecffad;
-  --farm-olive: #598344;
+  --farm-olive: #4c7437;
   --farm-green-cta: #1aab59;
-  --farm-green-cta-hover: #148e49;
+  --farm-green-cta-hover: #25ae57;
   --farm-success-bg: #eaf7d2;
   --farm-success-ink: #46753d;
   --farm-danger: #ba3424;
@@ -51,7 +51,7 @@
   --destructive: var(--farm-danger);
   --border: var(--farm-line);
   --input: var(--farm-line);
-  --ring: #7aad58;
+  --ring: #0d2f25;
   --radius: 0.875rem;
   --font-sans: Arial, "Noto Sans Thai", Tahoma, sans-serif;
   --font-display: Arial, "Noto Sans Thai", Tahoma, sans-serif;
@@ -113,3 +113,15 @@
 html { scroll-behavior: smooth; }
 body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); }
 button, a { -webkit-tap-highlight-color: transparent; }
+
+@media (pointer: coarse) {
+  .ReactCrop { --rc-drag-handle-mobile-size: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ReactCrop__crop-selection:not(.ReactCrop--no-animate .ReactCrop__crop-selection) {
+    animation: none;
+    outline: 1px dashed #fff;
+  }
+}

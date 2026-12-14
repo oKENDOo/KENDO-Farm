@@ -13,14 +13,14 @@ colors:
   sage-muted: "#edf0df"
   sage-border: "#d9dec5"
   sage-border-soft: "#dce5c4"
-  muted-copy: "#637568"
+  muted-copy: "#596b5e"
   strong-copy: "#315546"
   leaf: "#d9f99d"
   leaf-soft: "#dcf7ae"
   leaf-bright: "#ecffad"
-  olive: "#598344"
+  olive: "#4c7437"
   line-green: "#1aab59"
-  line-green-hover: "#148e49"
+  line-green-hover: "#25ae57"
   success-bg: "#eaf7d2"
   success-ink: "#46753d"
   danger: "#ba3424"
@@ -101,13 +101,13 @@ The palette pairs a warm harvest canvas with forest ink; olive and leaf greens c
 
 - **Sage Surface** (`#eaf0d8`) and **Sage Muted** (`#edf0df`): Secondary panels and quiet form areas.
 - **Sage Border** (`#d9dec5`) and **Sage Border Soft** (`#dce5c4`): Dividers and card outlines.
-- **Muted Copy** (`#637568`) and **Strong Copy** (`#315546`): Supporting text and emphasized labels.
-- **Olive** (`#598344`): Section labels and restrained supporting actions.
+- **Muted Copy** (`#596b5e`) and **Strong Copy** (`#315546`): Supporting text and emphasized labels with readable contrast on the warm canvas.
+- **Olive** (`#4c7437`): Section labels and restrained supporting actions.
 
 ### Tertiary
 
 - **Leaf** (`#d9f99d`), **Leaf Soft** (`#dcf7ae`), and **Leaf Bright** (`#ecffad`): Freshness accents, selected language, and small decorative marks.
-- **Line Green** (`#1aab59`) with **Line Green Hover** (`#148e49`): Contact actions that open LINE.
+- **Line Green** (`#1aab59`) with **Line Green Hover** (`#25ae57`): Contact actions that open LINE. Pair both states with Forest Shadow text for readable contrast.
 - **Accent Pink** (`#fecdd3`), **Accent Amber** (`#fde68a`), and **Accent Green** (`#bbf7d0`): Rotating produce-card accents only.
 
 ### Neutral

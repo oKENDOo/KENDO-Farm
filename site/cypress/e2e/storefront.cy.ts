@@ -19,11 +19,18 @@ describe("KENDO FARM storefront", () => {
     cy.get('a[href*="line.me/R/ti/p/~kendozaza14271"]').first().should("be.visible");
     cy.get("button").contains(/^EN$/).click();
     cy.get("#harvest").scrollIntoView();
-    cy.contains("TODAY'S SUPPLY").should("be.visible");
+    cy.contains("TODAY'S HARVEST").should("be.visible");
     cy.contains("Green Oak").should("be.visible");
     cy.contains("Open LINE profile").should("be.visible");
     cy.get("button").contains(/^ไทย$/).click();
     cy.get("#top").scrollIntoView();
-    cy.contains("ผักสดที่พร้อม").should("be.visible");
+    cy.contains("ผักไฮโดรโปนิกส์").should("be.visible");
+  });
+
+  it("keeps the storefront within a mobile viewport", () => {
+    cy.viewport(390, 844);
+    cy.document().its("documentElement.scrollWidth").should("be.lte", 390);
+    cy.get("#harvest").scrollIntoView();
+    cy.contains("กรีนโอ๊ค").should("be.visible");
   });
 });

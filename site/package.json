@@ -10,14 +10,14 @@
     "dev": "node scripts/run-framework.mjs dev",
     "build": "node scripts/run-framework.mjs build",
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern coverage --ignore-pattern .cypress-cache",
+    "lint": "eslint . --ignore-pattern .cache --ignore-pattern dist --ignore-pattern .next --ignore-pattern coverage --ignore-pattern .cypress-cache",
     "check:architecture": "node scripts/check-architecture.mjs",
     "db:generate": "drizzle-kit generate",
     "test:unit": "vitest run --config vitest.config.ts",
     "test:integration": "node scripts/run-tests.mjs run --config vitest.workers.config.ts --passWithNoTests",
     "test:coverage": "vitest run --config vitest.config.ts --coverage",
-    "test:e2e": "cypress run",
-    "test:e2e:open": "cypress open",
+    "test:e2e": "node scripts/run-cypress.mjs run",
+    "test:e2e:open": "node scripts/run-cypress.mjs open",
     "test:all": "npm run test:unit && npm run test:integration && npm run test:e2e"
   },
   "dependencies": {

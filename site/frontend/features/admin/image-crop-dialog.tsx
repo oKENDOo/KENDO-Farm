@@ -72,7 +72,7 @@ export function ImageCropDialog({ source, locale, card, onCancel, onConfirm, onE
       <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(220px,300px)]">
         <div className="flex max-h-[50dvh] min-h-40 md:max-h-[68dvh] items-center justify-center overflow-auto rounded-xl bg-[var(--farm-surface-muted)] p-4">
           <ReactCrop className="max-h-[42dvh] md:max-h-[60dvh]" crop={crop} onChange={(_, percent) => { setCrop(percent); setError(false); }} keepSelection>
-            <img ref={imageRef} src={source} alt={thai ? "รูปสำหรับครอป" : "Photo to crop"} className="max-w-full object-contain" onLoad={() => setLoaded(true)} onError={onError} />
+            <img ref={imageRef} src={source} alt={thai ? "รูปสำหรับครอป" : "Photo to crop"} className="max-h-[40dvh] max-w-full object-contain md:max-h-[60dvh]" onLoad={() => setLoaded(true)} onError={onError} />
           </ReactCrop>
         </div>
         <div>
@@ -85,15 +85,15 @@ export function ImageCropDialog({ source, locale, card, onCancel, onConfirm, onE
             <h3 className="text-2xl font-black tracking-[-.035em] text-[var(--farm-ink)]">{name}</h3>
             <p className="mt-2 min-h-12 text-sm leading-5 text-[var(--farm-copy)]">{description}</p>
             <div className="mt-5 flex items-end justify-between border-t border-[var(--farm-line-soft)] pt-4"><div><p className="text-2xl font-black tracking-[-.04em] text-[var(--farm-forest)]">{new Intl.NumberFormat(thai ? "th-TH" : "en-US", { style: "currency", currency: "THB", maximumFractionDigits: 0 }).format(card.priceBaht)}</p><p className="text-xs font-semibold text-[var(--farm-copy)]">{thai ? "บาท / ถุง" : "THB / bag"}</p></div><p className="rounded-xl bg-[var(--farm-success-bg)] px-2.5 py-2 text-xs font-extrabold text-[var(--farm-success-ink)]">{thai ? `เหลือ ${card.stockBags} ถุง` : `Only ${card.stockBags} bags left`}</p></div>
-            <div aria-hidden="true" className="mt-5 flex h-11 items-center justify-center rounded-xl bg-[var(--farm-green-cta)] text-sm font-extrabold text-white"><MessageCircle className="mr-2 h-4 w-4" />{thai ? "ติดต่อผ่าน LINE" : "Contact on LINE"}<ArrowRight className="ml-2 h-4 w-4" /></div>
+            <div aria-hidden="true" className="mt-5 flex h-11 items-center justify-center rounded-xl bg-[var(--farm-green-cta)] text-sm font-extrabold text-[var(--farm-forest-shadow)]"><MessageCircle className="mr-2 h-4 w-4" />{thai ? "ติดต่อผ่าน LINE" : "Contact on LINE"}<ArrowRight className="ml-2 h-4 w-4" /></div>
           </article>
         </div>
       </div>
       {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{thai ? "ไม่สามารถเตรียมรูปได้ ลองปรับกรอบหรือเลือกรูปใหม่" : "Could not prepare this photo. Adjust the crop or choose another image."}</p>}
       <DialogFooter>
-        <Button type="button" variant="outline" onClick={() => { setCrop(fullImage); setError(false); }}>{thai ? "ใช้ทั้งภาพ" : "Use whole photo"}</Button>
-        <Button type="button" variant="outline" onClick={onCancel}>{thai ? "ยกเลิก" : "Cancel"}</Button>
-        <Button type="button" onClick={confirm} disabled={!loaded || !crop.width || !crop.height}>{thai ? "ยืนยันรูป" : "Use photo"}</Button>
+        <Button type="button" variant="outline" className="min-h-11" onClick={() => { setCrop(fullImage); setError(false); }}>{thai ? "ใช้ทั้งภาพ" : "Use whole photo"}</Button>
+        <Button type="button" variant="outline" className="min-h-11" onClick={onCancel}>{thai ? "ยกเลิก" : "Cancel"}</Button>
+        <Button type="button" className="min-h-11" onClick={confirm} disabled={!loaded || !crop.width || !crop.height}>{thai ? "ยืนยันรูป" : "Use photo"}</Button>
       </DialogFooter>
     </DialogContent>
   </Dialog>;
