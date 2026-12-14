@@ -98,9 +98,10 @@ describe("admin dashboard integration", () => {
     await screen.findByRole("heading", { name: "สวัสดีทีมสวน" });
     await user.clear(screen.getByLabelText("ชื่อฟาร์ม (ไทย)"));
     await user.type(screen.getByLabelText("ชื่อฟาร์ม (ไทย)"), "KENDO FARM กรุงเทพ");
+    const previousSuccessToastCount = screen.queryAllByText("บันทึกข้อมูลสำเร็จ").length;
     await user.click(screen.getByRole("button", { name: "บันทึก" }));
 
-    await waitFor(() => expect(screen.getByText("บันทึกข้อมูลสำเร็จ")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getAllByText("บันทึกข้อมูลสำเร็จ")).toHaveLength(previousSuccessToastCount + 1));
     await user.click(screen.getByRole("button", { name: "ออกจากระบบ" }));
     await screen.findByRole("heading", { name: "เข้าสู่หลังบ้าน" });
   });
