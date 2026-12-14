@@ -113,8 +113,8 @@ export function Storefront({ catalog, isDemo }: StorefrontProps) {
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[var(--farm-canvas)] to-transparent" />
         <div className="relative mx-auto flex min-h-[680px] w-full max-w-[1440px] items-center px-5 pb-16 pt-28 sm:min-h-[720px] sm:px-10 sm:pt-32 lg:px-14">
           <div className="-translate-x-1 max-w-lg text-white sm:-translate-x-2">
-            <h1 className="whitespace-pre-line max-w-[15ch] font-display text-4xl font-black leading-[1.02] tracking-[-.04em] sm:text-6xl lg:text-7xl">{text.heroTitle}</h1>
-            <p className="mt-6 max-w-sm text-base leading-7 text-white/82 sm:text-lg">{text.heroDescription}</p>
+            <h1 className="whitespace-pre-line max-w-[13ch] font-display text-3xl font-black leading-[1.08] tracking-[-.04em] sm:max-w-[15ch] sm:text-6xl sm:leading-[1.02] lg:text-7xl">{text.heroTitle}</h1>
+            <p className="mt-5 max-w-xs text-sm leading-6 text-white/90 sm:mt-6 sm:max-w-sm sm:text-lg sm:leading-7">{text.heroDescription}</p>
             <Button asChild className="mt-8 h-13 rounded-2xl bg-[var(--farm-leaf-bright)] px-6 text-sm font-extrabold text-[var(--farm-ink)] shadow-[0_12px_30px_rgba(177,220,51,.25)] hover:bg-white"><a href="#harvest">{text.explore} <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></a></Button>
           </div>
         </div>
